@@ -1,6 +1,6 @@
 # World Hop
 
-A mixed reality trip planner for PICO OS 6 headsets: spin a 3D globe, pick a place and plan your days.
+A mixed reality trip planner made for PICO Vibe Lab: spin a 3D globe, pick a place and plan your days.
 
 **[Download the latest APK](https://github.com/UayBalam-Studios/WorldHop-App/releases/latest)**
 
