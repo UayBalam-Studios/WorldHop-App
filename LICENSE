@@ -1,0 +1,22 @@
+Copyright (c) 2026 Uay Balam Studios. All rights reserved.
+
+You may download the APK files published on this repository's Releases page, and
+install and run them for your own personal, non-commercial use.
+
+No other permission is granted. You may not copy, modify, redistribute, sell or
+reverse engineer the app, or reuse its code, text, art, audio or 3D models,
+without prior written permission from Uay Balam Studios. Rights that GitHub's
+Terms of Service or the law give you regardless of this notice are not affected.
+
+Third-party material in the app belongs to its owners and stays under its own
+terms. It includes:
+
+- the Inter and DM Mono fonts (SIL Open Font License 1.1);
+- airport data from OurAirports (public domain), with Chinese airport names from
+  Wikidata (CC0) and Chinese Wikipedia;
+- Earth imagery and elevation data from NASA and GEBCO;
+- the PICO Spatial SDK and the other libraries the app uses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE EXTENT THE LAW ALLOWS, UAY BALAM STUDIOS IS NOT LIABLE FOR ANY
+CLAIM OR DAMAGES ARISING FROM ITS USE.
