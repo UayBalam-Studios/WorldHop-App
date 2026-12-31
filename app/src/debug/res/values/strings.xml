@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="probe_dates_title">Pick date range</string>
+    <string name="probe_ok">OK</string>
+    <string name="probe_cancel">Cancel</string>
+    <string name="probe_popup_row">Placeholder airport %1$d</string>
+    <string name="probe_popup_supporting">City, Country</string>
+    <string name="probe_blend_label">FROM · TIJ</string>
+</resources>

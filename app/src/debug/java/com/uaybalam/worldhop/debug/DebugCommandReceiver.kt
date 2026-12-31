@@ -1,0 +1,24 @@
+package com.uaybalam.worldhop.debug
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import com.uaybalam.worldhop.log.GhLog
+import com.uaybalam.worldhop.platform.DebugCommand
+import com.uaybalam.worldhop.platform.GlobeHopApp
+
+class DebugCommandReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val cmd = intent.getStringExtra(EXTRA_CMD) ?: return
+        if (cmd == DebugCommandProvider.CMD_API_KEY) return GhLog.evt("debug_cmd_refused", "cmd" to cmd, "reason" to "provider_only")
+        val arg = intent.getStringExtra(EXTRA_ARG)
+        GhLog.evt("debug_cmd", "cmd" to cmd, "arg" to arg)
+        val app = context.applicationContext as? GlobeHopApp ?: return
+        app.container.debugCommands.tryEmit(DebugCommand(cmd, arg))
+    }
+
+    private companion object {
+        const val EXTRA_CMD = "cmd"
+        const val EXTRA_ARG = "arg"
+    }
+}

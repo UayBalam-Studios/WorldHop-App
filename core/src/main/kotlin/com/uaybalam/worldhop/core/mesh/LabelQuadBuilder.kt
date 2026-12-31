@@ -1,0 +1,50 @@
+package com.uaybalam.worldhop.core.mesh
+
+import com.uaybalam.worldhop.core.config.GlobeConfig
+
+data class AtlasCell(val u0: Float, val v0: Float, val u1: Float, val v1: Float)
+
+object LabelQuadBuilder {
+    fun build(labels: List<PlacedLabel>, cells: Map<String, AtlasCell>, flipV: Boolean = GlobeConfig.FLIP_V): MeshData {
+        val placed = labels.filter { it.request.key in cells }
+        val positions = FloatArray(placed.size * CORNERS * AXES)
+        val normals = FloatArray(positions.size)
+        val uvs = FloatArray(placed.size * CORNERS * 2)
+        val indices = IntArray(placed.size * TRIANGLES * AXES)
+        for ((q, label) in placed.withIndex()) {
+            val cell = cells.getValue(label.request.key)
+            val halfRight = label.right * (label.widthM / 2)
+            val halfUp = label.up * (label.heightM / 2)
+            val corners =
+                listOf(
+                    label.center - halfRight + halfUp,
+                    label.center + halfRight + halfUp,
+                    label.center - halfRight - halfUp,
+                    label.center + halfRight - halfUp,
+                )
+            val us = floatArrayOf(cell.u0, cell.u1, cell.u0, cell.u1)
+            val vs = floatArrayOf(cell.v0, cell.v0, cell.v1, cell.v1)
+            val n = (label.right cross label.up).normalized()
+            for ((c, corner) in corners.withIndex()) {
+                val p = (q * CORNERS + c) * AXES
+                positions[p] = corner.x.toFloat()
+                positions[p + 1] = corner.y.toFloat()
+                positions[p + 2] = corner.z.toFloat()
+                normals[p] = n.x.toFloat()
+                normals[p + 1] = n.y.toFloat()
+                normals[p + 2] = n.z.toFloat()
+                val uv = (q * CORNERS + c) * 2
+                uvs[uv] = us[c]
+                uvs[uv + 1] = if (flipV) 1f - vs[c] else vs[c]
+            }
+            val base = q * CORNERS
+            val t = q * TRIANGLES * AXES
+            intArrayOf(base, base + 2, base + 3, base, base + 3, base + 1).copyInto(indices, t)
+        }
+        return MeshData(positions, normals, uvs, indices)
+    }
+
+    private const val CORNERS = 4
+    private const val TRIANGLES = 2
+    private const val AXES = 3
+}

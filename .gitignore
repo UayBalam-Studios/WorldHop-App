@@ -1,5 +1,3 @@
-# This repository holds only the app's introduction. APKs go on the Releases page.
-
 # Secrets and signing files
 .env
 .env.*
@@ -7,24 +5,20 @@
 *.keystore
 *.p12
 *.pem
-*.key
 local.properties
-google-services.json
 
 # Builds
 *.apk
 *.aab
 *.idsig
 build/
+.gradle/
+.kotlin/
+.cxx/
 
-# Internal notes and tool settings
-/docs/
-/CLAUDE.md
-/PICO-*.AGENTS.md
-/.claude/
-/.mcp.json
-
-# Logs and system files
+# Editors and system files
+.idea/
+*.iml
 *.log
 .DS_Store
 Thumbs.db

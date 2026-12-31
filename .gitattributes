@@ -1,0 +1,13 @@
+/app/src/main/assets/**    text=auto eol=lf
+
+/gradlew                    text eol=lf
+*.bat                       text eol=crlf
+
+*.png    binary
+*.jpg    binary
+*.glb    binary
+*.wav    binary
+*.usdz   binary
+*.bundle binary
+*.ktx    binary
+*.jar    binary
